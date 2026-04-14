@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechSolution Internal Server</title>
+    <style>
+        :root {
+            --primary: #0056b3;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --dark: #343a40;
+            --light: #f8f9fa;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #e9ecef; margin: 0; color: #333; }
+        .header { background-color: var(--primary); color: white; padding: 20px 0; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .header h1 { margin: 0; font-size: 28px; letter-spacing: 1px; }
+        .header p { margin: 5px 0 0; opacity: 0.9; }
+        .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+        .identity-card { background: white; padding: 15px 25px; border-left: 5px solid var(--success); border-radius: 5px; margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .identity-card h3 { margin: 0 0 5px; color: var(--dark); }
+        .identity-card p { margin: 0; color: #666; font-size: 15px; }
+        .badge { background: var(--success); color: white; padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+        
+        /* Grid CRUD */
+        .crud-wrapper { display: grid; grid-template-columns: 1fr 2fr; gap: 20px; }
+        @media (max-width: 768px) { .crud-wrapper { grid-template-columns: 1fr; } }
+        
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .card h2 { margin-top: 0; font-size: 18px; color: var(--primary); border-bottom: 2px solid var(--light); padding-bottom: 10px; }
+        
+        /* Form */
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 14px; }
+        .form-control { width: 100%; padding: 10px; border: 1px solid #ced4da; border-radius: 4px; box-sizing: border-box; font-family: inherit; }
+        button { padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; width: 100%; transition: 0.2s; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: #004494; }
+        .btn-danger { background: var(--danger); color: white; width: auto; padding: 5px 10px; font-size: 12px; }
+        .btn-warning { background: var(--warning); color: var(--dark); width: auto; padding: 5px 10px; font-size: 12px; }
+        
+        /* Table */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: var(--light); color: var(--dark); font-size: 14px; }
+        td { font-size: 14px; }
+        tr:hover { background-color: #f5f5f5; }
+        .empty-state { text-align: center; padding: 20px; color: #888; font-style: italic; }
+        .footer { text-align: center; margin-top: 40px; padding: 20px; color: #666; font-size: 13px; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>TechSolution Internal Server</h1>
+        <p>Aplikasi Manajemen Data Pasien Klinik Berbasis Zero Trust Network</p>
+    </div>
+
+    <div class="container">
+        <div class="identity-card">
+            <div>
+                <h3>Informasi Network Engineer</h3>
+                <p><strong>Nama :</strong> Ari Ferdiana</p>
+                <p><strong>NIM  :</strong> 152024002</p>
+            </div>
+            <div>
+                <span class="badge">Proxy Secured</span>
+            </div>
+        </div>
+
+        <div class="crud-wrapper">
+            <div class="card">
+                <h2>Formulir Rekam Medis</h2>
+                <form id="patientForm">
+                    <input type="hidden" id="patientId">
+                    <div class="form-group">
+                        <label>Nama Pasien</label>
+                        <input type="text" id="nama" class="form-control" required placeholder="Masukkan nama pasien...">
+                    </div>
+                    <div class="form-group">
+                        <label>Keluhan / Diagnosa</label>
+                        <input type="text" id="keluhan" class="form-control" required placeholder="Contoh: Demam Tinggi">
+                    </div>
+                    <div class="form-group">
+                        <label>Status Pasien</label>
+                        <select id="status" class="form-control">
+                            <option value="Rawat Inap">Rawat Inap</option>
+                            <option value="Rawat Jalan">Rawat Jalan</option>
+                            <option value="Sembuh">Sembuh</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary" id="btnSubmit">Simpan Data Pasien</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Database Pasien (Developer Environment)</h2>
+                <div style="overflow-x:auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nama</th>
+                                <th>Keluhan</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patientTableBody">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        &copy; 2026 TechSolution. Internal Use Only. Traffic is monitored via Squid Proxy.
+    </div>
+
+    <script>
+        // Logika CRUD menggunakan LocalStorage
+        let patients = JSON.parse(localStorage.getItem('patients')) || [];
+
+        const form = document.getElementById('patientForm');
+        const tableBody = document.getElementById('patientTableBody');
+        const btnSubmit = document.getElementById('btnSubmit');
+
+        function renderTable() {
+            tableBody.innerHTML = '';
+            if (patients.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="4" class="empty-state">Belum ada data pasien tersimpan di server.</td></tr>';
+                return;
+            }
+
+            patients.forEach((patient, index) => {
+                const row = `<tr>
+                    <td><strong>${patient.nama}</strong></td>
+                    <td>${patient.keluhan}</td>
+                    <td><span style="background: #eee; padding: 3px 8px; border-radius: 10px; font-size:12px;">${patient.status}</span></td>
+                    <td>
+                        <button onclick="editPatient(${index})" class="btn-warning">Edit</button>
+                        <button onclick="deletePatient(${index})" class="btn-danger">Hapus</button>
+                    </td>
+                </tr>`;
+                tableBody.innerHTML += row;
+            });
+        }
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const id = document.getElementById('patientId').value;
+            const nama = document.getElementById('nama').value;
+            const keluhan = document.getElementById('keluhan').value;
+            const status = document.getElementById('status').value;
+
+            if (id === '') {
+                // Create
+                patients.push({ nama, keluhan, status });
+            } else {
+                // Update
+                patients[id] = { nama, keluhan, status };
+                document.getElementById('patientId').value = '';
+                btnSubmit.textContent = 'Simpan Data Pasien';
+            }
+
+            localStorage.setItem('patients', JSON.stringify(patients));
+            form.reset();
+            renderTable();
+        });
+
+        function deletePatient(index) {
+            if(confirm('Apakah Anda yakin ingin menghapus data rekam medis ini?')) {
+                patients.splice(index, 1);
+                localStorage.setItem('patients', JSON.stringify(patients));
+                renderTable();
+            }
+        }
+
+        function editPatient(index) {
+            const patient = patients[index];
+            document.getElementById('patientId').value = index;
+            document.getElementById('nama').value = patient.nama;
+            document.getElementById('keluhan').value = patient.keluhan;
+            document.getElementById('status').value = patient.status;
+            btnSubmit.textContent = 'Update Data Pasien';
+        }
+
+        // Render pertama kali web dibuka
+        renderTable();
+    </script>
+</body>
+</html>
